@@ -1,5 +1,5 @@
 /* =========================================================
-   SERVICE WORKER — notificaciones push de 3D JCGA
+   SERVICE WORKER — notificaciones push de MakeReal3D
    Solo recibe y muestra avisos; no guarda nada en caché.
    ========================================================= */
 self.addEventListener("install", () => self.skipWaiting());
@@ -9,10 +9,10 @@ self.addEventListener("push", e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
   const base = self.registration.scope;
-  e.waitUntil(self.registration.showNotification(d.title || "3D JCGA", {
+  e.waitUntil(self.registration.showNotification(d.title || "MakeReal3D", {
     body: d.body || "",
-    icon: base + "img/logo-icon.png",
-    badge: base + "img/logo-icon.png",
+    icon: base + "img/icono-192.png",
+    badge: base + "img/icono-48.png",
     tag: d.tag || "aviso",
     renotify: true,
     data: { url: d.url || base + "index.html" }

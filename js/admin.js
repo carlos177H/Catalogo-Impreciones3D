@@ -1,5 +1,5 @@
 /* =========================================================
-   PANEL DE ADMINISTRACIÓN — 3D JCGA
+   PANEL DE ADMINISTRACIÓN — MakeReal3D
    ---------------------------------------------------------
    Acceso: cuenta con rol admin + verificación en dos pasos
    (TOTP: Google Authenticator / Microsoft Authenticator…).
@@ -161,7 +161,7 @@
     for (const x of (f?.all || []).filter(x => x.status === "unverified")) {
       await sb.auth.mfa.unenroll({ factorId: x.id });
     }
-    const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "Panel 3D JCGA " + Date.now() });
+    const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "Panel MakeReal3D " + Date.now() });
     if (error) {
       return mostrarGate(`<h1 class="adm-gate-t">No se pudo activar 2FA</h1>
         <p class="adm-muted">${esc(error.message)}</p>
@@ -275,7 +275,7 @@
     const pend = P.filter(FILTROS[1].f).length + P.filter(FILTROS[3].f).length;
     $("#badgePend").hidden = !pend;
     $("#badgePend").textContent = pend;
-    document.title = (pend ? `(${pend}) ` : "") + "Panel 3D JCGA";
+    document.title = (pend ? `(${pend}) ` : "") + "Panel MakeReal3D";
 
     const f = FILTROS.find(x => x.id === state.filtro) || FILTROS[0];
     const q = App.norm(state.q.trim());
@@ -479,8 +479,8 @@
     const t = $("#avTitulo").value.trim() || "Título del aviso", m = $("#avTexto").value.trim();
     $("#avPreview").innerHTML = `
       <div class="adm-preview-notif">
-        <img src="img/logo-icon.png" alt="" width="36" height="36">
-        <div><small>3D JCGA · ahora</small><b>${esc(iconoAviso)} ${esc(t)}</b>${m ? `<span>${esc(m)}</span>` : ""}</div>
+        <img src="img/makereal-icono.png" alt="" width="36" height="36">
+        <div><small>MakeReal3D · ahora</small><b>${esc(iconoAviso)} ${esc(t)}</b>${m ? `<span>${esc(m)}</span>` : ""}</div>
       </div>`;
   }
 

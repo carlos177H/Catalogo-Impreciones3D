@@ -38,7 +38,7 @@ App.mantenimiento = (() => {
     document.body.insertAdjacentHTML("beforeend", `
       <div class="mant-screen" id="mantScreen" role="dialog" aria-modal="true" aria-labelledby="mantTitle">
         <div class="mant-box">
-          <img src="img/logo-icon.png" alt="" width="64" height="64">
+          <img src="img/makereal-icono.png" alt="" width="64" height="64">
           <span class="mant-ico" aria-hidden="true">🛠️</span>
           <h1 id="mantTitle">Estamos en mantenimiento</h1>
           <p>${esc(mensaje || "Estamos mejorando la tienda para ti. Volvemos muy pronto 🙌")}</p>

@@ -2,10 +2,10 @@
    CONFIGURACIÓN DEL NEGOCIO — edita aquí
    ========================================================= */
 window.CONFIG = {
-  negocio: "3D JCGA",
+  negocio: "MakeReal3D",
 
   // Versión de la app (historial en versiones.html)
-  version: "2.3.0",
+  version: "2.4.0",
 
   // 52 = México + número a 10 dígitos (sin espacios ni +)
   whatsapp: "527721509872",

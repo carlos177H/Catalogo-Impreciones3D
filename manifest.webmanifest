@@ -1,15 +1,31 @@
 {
-  "name": "3D JCGA · Impresiones 3D",
-  "short_name": "3D JCGA",
-  "description": "Catálogo de impresiones 3D: decoración, regalos, juguetes y más.",
+  "name": "MakeReal3D · Impresiones 3D",
+  "short_name": "MakeReal3D",
+  "description": "Impresiones 3D a pedido en Pachuca, Hidalgo: llaveros, figuras, decoración y regalos.",
   "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6faf9",
-  "theme_color": "#14b8a6",
+  "theme_color": "#0d2b5e",
   "lang": "es-MX",
   "icons": [
-    { "src": "img/logo-icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "img/logo-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "img/icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icono-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

@@ -13,7 +13,7 @@ body.adm { background: var(--bg); min-height: 100vh; }
   border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px 24px; text-align: center;
 }
 .adm-gate-box .auth-form { text-align: left; }
-.adm-gate-logo { border-radius: 14px; margin: 0 auto 12px; display: block; }
+.adm-gate-logo { border-radius: 50%; margin: 0 auto 12px; display: block; }
 .adm-gate-t { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; margin-bottom: 4px; }
 .adm-gate-alt { display: block; margin: 14px auto 0; }
 .adm-code {
