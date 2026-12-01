@@ -113,9 +113,31 @@ App.store = {
   const layers = [];
   let lastFocus = null;
 
+  // Historial: cada capa abierta agrega una entrada, así el botón "atrás"
+  // del celular cierra la capa (como la X) en vez de salir de la página.
+  let pendingBack = 0;   // entradas por retirar al cerrar capas desde la página
+  let ignorePop = 0;     // popstate provocados por nosotros mismos
+  const pushEntry = () => {
+    if (pendingBack > 0) { pendingBack--; return; } // reutiliza la entrada de una capa recién cerrada
+    try { history.pushState({ layer: true }, "", location.href); } catch (e) {}
+  };
+  const popEntry = () => {
+    if (++pendingBack > 1) return;
+    queueMicrotask(() => {
+      const n = pendingBack; pendingBack = 0;
+      if (n > 0) { ignorePop++; history.go(-n); }
+    });
+  };
+  window.addEventListener("popstate", () => {
+    if (ignorePop) { ignorePop--; return; }
+    if (layers.length) App.closeLayer(null, true);
+  });
+
   App.openLayer = el => {
+    if (layers.includes(el)) return;
     if (!layers.length) lastFocus = document.activeElement;
     layers.push(el);
+    pushEntry();
     // La capa más reciente siempre queda encima (p. ej. un modal abierto desde Mi cuenta)
     el.style.zIndex = 70 + layers.length * 2;
     el.classList.add("open");
@@ -124,12 +146,16 @@ App.store = {
     setTimeout(() => { const f = el.querySelector("[data-close]"); f && f.focus({ preventScroll: true }); }, 50);
   };
 
-  App.closeLayer = el => {
+  // fromPop: la capa se cierra porque el usuario presionó "atrás"
+  App.closeLayer = (el, fromPop) => {
     el = el || layers[layers.length - 1];
     if (!el) return;
     el.classList.remove("open");
     const i = layers.indexOf(el);
-    if (i > -1) layers.splice(i, 1);
+    if (i > -1) {
+      layers.splice(i, 1);
+      if (!fromPop) popEntry();
+    }
     setTimeout(() => { if (!layers.includes(el)) el.style.zIndex = ""; }, 450);
     if (!layers.length) {
       App.$("#overlay").classList.remove("open");

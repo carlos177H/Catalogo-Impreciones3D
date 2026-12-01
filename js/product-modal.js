@@ -123,9 +123,9 @@ App.productModal = (() => {
   function init() {
     // Al cerrar el modal, se limpia el enlace de la barra de direcciones
     const close = App.closeLayer;
-    App.closeLayer = el => {
+    App.closeLayer = (el, fromPop) => {
       const target = el || App.topLayer();
-      close(el);
+      close(el, fromPop);
       if (target === modal()) setHash("");
     };
 
