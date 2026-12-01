@@ -67,7 +67,7 @@ App.productModal = (() => {
 
   // Mantiene en la URL el producto abierto para poder compartir el enlace
   function setHash(h) {
-    try { history.replaceState(null, "", location.pathname + location.search + h); } catch (e) {}
+    try { history.replaceState(history.state, "", location.pathname + location.search + h); } catch (e) {}
   }
 
   function renderSpecs(p) {

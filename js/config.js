@@ -5,7 +5,7 @@ window.CONFIG = {
   negocio: "MakeReal3D",
 
   // Versión de la app (historial en versiones.html)
-  version: "2.4.1",
+  version: "2.4.2",
 
   // 52 = México + número a 10 dígitos (sin espacios ni +)
   whatsapp: "527721509872",

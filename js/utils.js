@@ -115,21 +115,30 @@ App.store = {
 
   // Historial: cada capa abierta agrega una entrada, así el botón "atrás"
   // del celular cierra la capa (como la X) en vez de salir de la página.
+  let pushed = 0;        // entradas que agregamos y siguen en el historial
   let pendingBack = 0;   // entradas por retirar al cerrar capas desde la página
   let ignorePop = 0;     // popstate provocados por nosotros mismos
   const pushEntry = () => {
     if (pendingBack > 0) { pendingBack--; return; } // reutiliza la entrada de una capa recién cerrada
-    try { history.pushState({ layer: true }, "", location.href); } catch (e) {}
+    try {
+      // Sin URL: funciona también abriendo el archivo local (file://).
+      // Si la página abrió con #p=..., se limpia antes para que "atrás" no vuelva a abrir el producto.
+      if (!pushed && location.hash.startsWith("#p=")) history.replaceState(history.state, "", location.pathname + location.search);
+      history.pushState({ layer: true }, "");
+      pushed++;
+    } catch (e) {}
   };
   const popEntry = () => {
+    if (pushed - pendingBack <= 0) return;   // nunca retroceder más de lo que agregamos
     if (++pendingBack > 1) return;
     queueMicrotask(() => {
       const n = pendingBack; pendingBack = 0;
-      if (n > 0) { ignorePop++; history.go(-n); }
+      if (n > 0) { pushed -= n; ignorePop++; history.go(-n); }
     });
   };
   window.addEventListener("popstate", () => {
     if (ignorePop) { ignorePop--; return; }
+    if (pushed > 0) pushed--;
     if (layers.length) App.closeLayer(null, true);
   });
 
